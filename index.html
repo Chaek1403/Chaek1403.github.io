@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daniil Shevchenko — Projects &amp; Architecture Notes</title>
+  <style>
+    :root {
+      --bg: #eceef1;
+      --paper: #f8f9fa;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #d4d4d8;
+      --link: #1d4ed8;
+      --code-bg: #e4e4e7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px 56px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 15px;
+      line-height: 1.62;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      padding: 32px 28px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      gap: 6px;
+      font-size: 13px;
+    }
+    .lang-switch button {
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      cursor: pointer;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .lang-switch button.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+    h2 {
+      font-size: 17px;
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 15px;
+      margin: 0 0 6px;
+    }
+    p { margin: 8px 0; }
+    ul {
+      margin: 8px 0 12px;
+      padding-left: 20px;
+    }
+    li { margin: 4px 0; }
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+    .project {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .project:last-of-type {
+      border-bottom: none;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+      border-left: 3px solid var(--border);
+      padding-left: 12px;
+      margin: 14px 0;
+    }
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    [data-lang="ru"] { display: none; }
+    body.ru [data-lang="en"] { display: none; }
+    body.ru [data-lang="ru"] { display: block; }
+    @media (max-width: 600px) {
+      main { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1 data-lang="en">Daniil Shevchenko — Projects &amp; Architecture Notes</h1>
+        <h1 data-lang="ru">Даниил Шевченко — Подробный разбор проектов</h1>
+        <p class="subtitle" data-lang="en">
+          IT Student (Software Engineering) &amp; Systems Builder · Almaty, Kazakhstan
+        </p>
+        <p class="subtitle" data-lang="ru">
+          Студент-разработчик (КПО) и системный инженер · Алматы, Казахстан
+        </p>
+      </div>
+      <div class="lang-switch">
+        <button id="btn-en" class="active" type="button">EN</button>
+        <button id="btn-ru" type="button">RU</button>
+      </div>
+    </header>
+
+    <div class="note" data-lang="en">
+      <strong>Approach:</strong> Hands-on skills in Linux (<code>Arch</code>, <code>Ubuntu</code>), server &amp; hosting setup, API/bot maintenance, networking, PC hardware, Python (<code>Pyrogram</code>), C++ basics, and Java basics. For larger multi-module systems below, I acted as architect, orchestrator, tester, and deployer using AI-assisted workflows.
+    </div>
+    <div class="note" data-lang="ru">
+      <strong>Подход:</strong> Руками уверенно работаю с Linux (<code>Arch</code>, <code>Ubuntu</code>), поднятием серверов и хостинга, поддержкой API и ботов, сетями, диагностикой и сборкой ПК, Python (<code>Pyrogram</code>), основами C++ и базовой Java. В крупных многомодульных проектах ниже выступал как архитектор, оркестратор задач, тестировщик и владелец запуска с применением AI-assisted разработки.
+    </div>
+
+    <h2 data-lang="en">Projects</h2>
+    <h2 data-lang="ru">Проекты</h2>
+
+    <section class="project">
+      <h3>1. SoundDJ — AI Audio Mixer 5.1 · <a href="https://github.com/Chaek1403/SoundDJ-AI-Mixer-5.1" target="_blank" rel="noopener">GitHub</a></h3>
+      <div class="meta">Python · PyQt6 · PipeWire · ONNX Runtime (DeepFilterNet3_ll + YAMNet) · Arch Linux</div>
+      <div data-lang="en">
+        <p>Real-time AI + DSP audio processor for Linux that converts standard 2.0 stereo output into spatial 5.1 surround sound for home theaters or enhanced stereo.</p>
+        <ul>
+          <li><strong>Pipeline:</strong> Captures 48 kHz system audio via a virtual PipeWire sink (<code>parec</code>), runs Overlap-Add STFT (960 FFT / 480 hop), separates speech and classifies 521 sound events via two ONNX models, routes channels with phase coherence and a 120 Hz LFE crossover (<code>SpatialRouter</code>), and prevents clipping with a 5 ms lookahead limiter before outputting via <code>pacat</code>.</li>
+          <li><strong>UI:</strong> PyQt6 desktop app with a real-time 6-channel 360° spatial radar and A/B volume-matched comparison.</li>
+          <li><strong>My Role:</strong> Product concept, system architecture, PipeWire routing setup, testing on real 5.1 hardware and Arch Linux, log-based issue isolation, and release packaging.</li>
+        </ul>
+      </div>
+      <div data-lang="ru">
+        <p>Real-time AI + DSP аудиопроцессор для Linux, раскладывающий обычный стереопоток 2.0 в объёмный звук 5.1 для домашних кинотеатров и улучшенное стерео.</p>
+        <ul>
+          <li><strong>Пайплайн:</strong> перехват 48 кГц аудио через виртуальный PipeWire sink (<code>parec</code>), Overlap-Add STFT (960 FFT / 480 hop), две ONNX-нейросети (<code>DeepFilterNet3_ll</code> для речи + <code>YAMNet</code> на 521 класс звуков), <code>SpatialRouter</code> (фазовая когерентность, кроссовер саб-баса 120 Гц, VBAP 5.1, память цели) и lookahead-лимитер перед выводом через <code>pacat</code>.</li>
+          <li><strong>Интерфейс:</strong> десктопное приложение на PyQt6 с живым 6-канальным 360° радаром и A/B-сравнением с выравниванием громкости.</li>
+          <li><strong>Моя роль:</strong> идея продукта, архитектура системы, настройка PipeWire-маршрутизации, тестирование на реальном железе 5.1 и Arch Linux, поиск причин сбоев по логам, упаковка релиза.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project">
+      <h3>2. Zetta &amp;&amp; Hikka AI · <a href="https://github.com/Chaek1403/VAWEIRR" target="_blank" rel="noopener">GitHub</a> · <a href="https://t.me/hikkagpt" target="_blank" rel="noopener">@hikkagpt</a></h3>
+      <div class="meta">Python · Telethon · aiohttp · SQLite · SpeechRecognition · pydub · Multi-LLM APIs (2022–2026)</div>
+      <div data-lang="en">
+        <p>Multi-model LLM aggregator ecosystem (70+ models in the Telegram bot, 34+ models in Hikka userbot modules) built and maintained solo for real community users.</p>
+        <ul>
+          <li><strong>Core Bot &amp; Gateway:</strong> Unified LLM routing with provider fallback, rate limits/tiers, SQLite persistence, image recognition/generation, web search, document generation, and voice STT.</li>
+          <li><strong>Multi-Stage Prompt Chaining (<code>Zetta - AI models.py</code>, ~1265 lines):</strong> Designed 3–4-stage sequential prompt pipelines over chunked <code>.txt</code> knowledge bases to bypass 128k context constraints (e.g., code generation → testing → security check → <code>.py</code> export).</li>
+          <li><strong>Autonomous Modules:</strong> Per-chat isolated auto-responder (<code>Zetta - AI Assistant.py</code>) and buffered conversational agent with human-like typing delays (<code>AnonGPT.py</code>).</li>
+          <li><strong>My Role:</strong> Product design, prompt chaining architecture, server/API setup &amp; maintenance, community releases, and user support.</li>
+        </ul>
+      </div>
+      <div data-lang="ru">
+        <p>Мультимодельная экосистема-агрегатор LLM (70+ моделей в Telegram-боте, 34+ моделей в модулях юзербота Hikka) с реальными пользователями и комьюнити (2022–2026).</p>
+        <ul>
+          <li><strong>Бот и шлюз:</strong> маршрутизация между моделями с автоперебором (fallback) при сбоях, дневные лимиты и тарифы, SQLite, распознавание и генерация изображений, веб-поиск, генерация документов и голосовой ввод (STT).</li>
+          <li><strong>Многоэтапные цепочки промптов (<code>Zetta - AI models.py</code>, ~1265 строк):</strong> 3–4-ступенчатый конвейер по чанкам баз знаний <code>.txt</code> для обхода ограничений контекстного окна 128k (генерация модуля → тестирование → проверка безопасности → отправка <code>.py</code> файла).</li>
+          <li><strong>Автономные модули:</strong> автоответчик с раздельной памятью чатов и списками друзей (<code>Zetta - AI Assistant.py</code>) и диалоговый агент с буферизацией и естественными задержками ответа (<code>AnonGPT.py</code>).</li>
+          <li><strong>Моя роль:</strong> идея, проектирование цепочек промптов, поднятие и поддержка серверов/API, релизы в комьюнити, техподдержка.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project">
+      <h3>3. Scout CRM · <a href="https://scout-srm.s140301228.workers.dev/" target="_blank" rel="noopener">Live Demo</a></h3>
+      <div class="meta">PostgreSQL (Supabase) · HTML/CSS/JS · Python (aiogram 3.x) · Cloud Hosting</div>
+      <div data-lang="en">
+        <p>Internal CRM web platform paired with an onboarding/admin Telegram bot and desktop CSV dataset utilities.</p>
+        <ul>
+          <li><strong>Database &amp; Security:</strong> PostgreSQL schema with Row-Level Security (RLS), <code>bcrypt</code> password hashing, 256-bit CSPRNG session tokens, brute-force lockouts, and atomic <code>SELECT ... FOR UPDATE</code> record locking to eliminate race conditions.</li>
+          <li><strong>Web UI &amp; Bot:</strong> Mobile-First web interface with timed record reservations, realtime sync, one-time reset codes, plus an <code>aiogram 3.x</code> Telegram bot for interactive candidate quizzes and admin management.</li>
+          <li><strong>Desktop ETL Tools:</strong> Python GUI/CLI scripts for cleaning, deduplicating against blacklists, and batch-uploading CSV datasets.</li>
+          <li><strong>My Role:</strong> Requirements specification, workflow &amp; security design, end-to-end testing, cloud deployment, and maintenance.</li>
+        </ul>
+      </div>
+      <div data-lang="ru">
+        <p>Внутренняя веб-CRM система в связке с Telegram-ботом для онбординга/админки и десктопными Python-утилитами подготовки CSV-баз.</p>
+        <ul>
+          <li><strong>БД и безопасность:</strong> PostgreSQL (Supabase) с закрытым RLS/RPC, хэшированием паролей (<code>bcrypt</code>), 256-битными CSPRNG-токенами, защитой от брутфорса и атомарной блокировкой записей через <code>FOR UPDATE</code>.</li>
+          <li><strong>Веб и бот:</strong> Mobile-First интерфейс с временной бронью записей, Realtime-обновлением, сменой пароля по одноразовому коду, а также бот на <code>aiogram 3.x</code> (квиз с рандомизацией и админ-панель).</li>
+          <li><strong>Утилиты данных:</strong> Python GUI и CLI-скрипты для очистки, фильтрации дублей/стоп-слов и пакетной загрузки CSV в БД.</li>
+          <li><strong>Моя роль:</strong> постановка задачи, проектирование процессов и требований безопасности, сквозное тестирование, развёртывание и поддержка.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project">
+      <h3>4. Ctrl-Z Studio &amp; Commercial Delivery · <a href="https://ctrl-z-kz.vercel.app/" target="_blank" rel="noopener">Studio Site</a> · <a href="https://aztecs.kz" target="_blank" rel="noopener">aztecs.kz</a></h3>
+      <div class="meta">HTML5 · CSS3 · JavaScript · Cloud Hosting · .KZ Domains</div>
+      <div data-lang="en">
+        <p>Web studio for small and medium businesses in Kazakhstan delivering fast Mobile-First websites and online booking flows.</p>
+        <ul>
+          <li><strong>Featured Client Case (<a href="https://aztecs.kz" target="_blank" rel="noopener">aztecs.kz</a>):</strong> Production site for a 2-branch business with two dedicated sections and ongoing client-requested customizations beyond standard studio layouts.</li>
+          <li><strong>My Role:</strong> Client communication, requirements gathering, hosting &amp; domain setup, launch, and post-release support.</li>
+        </ul>
+      </div>
+      <div data-lang="ru">
+        <p>Веб-студия для малого и среднего бизнеса в Казахстане: разработка быстрых Mobile-First сайтов и сервисов онлайн-записи под ключ.</p>
+        <ul>
+          <li><strong>Коммерческий кейс (<a href="https://aztecs.kz" target="_blank" rel="noopener">aztecs.kz</a>):</strong> рабочий сайт компании с двумя филиалами и двумя разделами с индивидуальными доработками под задачи клиента.</li>
+          <li><strong>Моя роль:</strong> переговоры с клиентами, сбор требований, настройка хостинга и доменов <code>.KZ</code>, запуск и сопровождение.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project">
+      <h3>5. Local Automation &amp; Agent Tooling (2026)</h3>
+      <div class="meta">Python · Telethon · aiohttp · Chromium Extensions (MV3) · WebSockets</div>
+      <div data-lang="en">
+        <ul>
+          <li><strong>Browser Bridge:</strong> Chromium MV3 extension + local <code>aiohttp</code> WebSocket server + compact CLI featuring Open Shadow DOM traversal, batch command chaining, multiline <code>contenteditable</code> paste, headless background mode, and active-tab capture.</li>
+          <li><strong>Telegram Bridge:</strong> Telethon CLI wrapper with hardcoded privacy guards (complete isolation of private DMs), folder management, and forum-topic workflows.</li>
+        </ul>
+      </div>
+      <div data-lang="ru">
+        <ul>
+          <li><strong>Browser Bridge:</strong> расширение Chromium (MV3) + локальный WebSocket-сервер на <code>aiohttp</code> + компактный CLI с обходом Shadow DOM, пакетными цепочками шагов, многострочной вставкой, фоновым headless-режимом и скриншотом вкладки.</li>
+          <li><strong>Telegram Bridge:</strong> безопасная CLI-обёртка на <code>Telethon</code> с жёстким изолирующим модулем (полная слепота на личные чаты), управлением папками и форум-топиками.</li>
+        </ul>
+      </div>
+    </section>
+
+    <h2 data-lang="en">Experience &amp; Education</h2>
+    <h2 data-lang="ru">Опыт и образование</h2>
+    <ul data-lang="en">
+      <li><strong>Auditor — IntelSide Analytics <em>(Astana Hub Participant)</em></strong> (Jun 2026 – Sep 2026): Field retail audit, fast structured reporting, strict SLA compliance.</li>
+      <li><strong>Eurasian Technical &amp; Economic College</strong> (2025 – 2029): Software Engineering (group KPO 9-25-2).</li>
+    </ul>
+    <ul data-lang="ru">
+      <li><strong>Аудитор — IntelSide Analytics <em>(участник Astana Hub)</em></strong> (июнь 2026 — сентябрь 2026): полевой аудит торговых точек, высокая скорость обработки отчётов, соблюдение регламентов и сроков (SLA).</li>
+      <li><strong>Евразийский технико-экономический колледж</strong> (2025 — 2029): Разработчик ПО (группа КПО 9-25-2).</li>
+    </ul>
+
+    <footer>
+      <span>
+        Telegram: <a href="https://t.me/procot1" target="_blank" rel="noopener">@procot1</a> ·
+        Email: <a href="mailto:warrivex1403@gmail.com">warrivex1403@gmail.com</a> ·
+        GitHub: <a href="https://github.com/Chaek1403" target="_blank" rel="noopener">Chaek1403</a>
+      </span>
+      <a href="https://github.com/Chaek1403" data-lang="en">← Back to GitHub Profile</a>
+      <a href="https://github.com/Chaek1403" data-lang="ru">← Назад в профиль GitHub</a>
+    </footer>
+  </main>
+
+  <script>
+    const btnEn = document.getElementById("btn-en");
+    const btnRu = document.getElementById("btn-ru");
+    function setLang(lang) {
+      document.body.classList.toggle("ru", lang === "ru");
+      btnEn.classList.toggle("active", lang === "en");
+      btnRu.classList.toggle("active", lang === "ru");
+      document.documentElement.lang = lang;
+    }
+    btnEn.addEventListener("click", () => setLang("en"));
+    btnRu.addEventListener("click", () => setLang("ru"));
+  </script>
+</body>
+</html>
