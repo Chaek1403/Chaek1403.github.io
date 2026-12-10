@@ -174,7 +174,6 @@
         <ul>
           <li><strong>Pipeline:</strong> Captures 48 kHz system audio via a virtual PipeWire sink (<code>parec</code>), runs Overlap-Add STFT (960 FFT / 480 hop), separates speech and classifies 521 sound events via two ONNX models, routes channels with phase coherence and a 120 Hz LFE crossover (<code>SpatialRouter</code>), and prevents clipping with a 5 ms lookahead limiter before outputting via <code>pacat</code>.</li>
           <li><strong>UI:</strong> PyQt6 desktop app with a real-time 6-channel 360° spatial radar and A/B volume-matched comparison.</li>
-          <li><strong>My Role:</strong> Product concept, system architecture, PipeWire routing setup, testing on real 5.1 hardware and Arch Linux, log-based issue isolation, and release packaging.</li>
         </ul>
       </div>
       <div data-lang="ru">
@@ -182,7 +181,6 @@
         <ul>
           <li><strong>Пайплайн:</strong> перехват 48 кГц аудио через виртуальный PipeWire sink (<code>parec</code>), Overlap-Add STFT (960 FFT / 480 hop), две ONNX-нейросети (<code>DeepFilterNet3_ll</code> для речи + <code>YAMNet</code> на 521 класс звуков), <code>SpatialRouter</code> (фазовая когерентность, кроссовер саб-баса 120 Гц, VBAP 5.1, память цели) и lookahead-лимитер перед выводом через <code>pacat</code>.</li>
           <li><strong>Интерфейс:</strong> десктопное приложение на PyQt6 с живым 6-канальным 360° радаром и A/B-сравнением с выравниванием громкости.</li>
-          <li><strong>Моя роль:</strong> идея продукта, архитектура системы, настройка PipeWire-маршрутизации, тестирование на реальном железе 5.1 и Arch Linux, поиск причин сбоев по логам, упаковка релиза.</li>
         </ul>
       </div>
     </section>
@@ -196,7 +194,6 @@
           <li><strong>Core Bot &amp; Gateway:</strong> Unified LLM routing with provider fallback, rate limits/tiers, SQLite persistence, image recognition/generation, web search, document generation, and voice STT.</li>
           <li><strong>Multi-Stage Prompt Chaining (<code>Zetta - AI models.py</code>, ~1265 lines):</strong> Designed 3–4-stage sequential prompt pipelines over chunked <code>.txt</code> knowledge bases to bypass 128k context constraints (e.g., code generation → testing → security check → <code>.py</code> export).</li>
           <li><strong>Autonomous Modules:</strong> Per-chat isolated auto-responder (<code>Zetta - AI Assistant.py</code>) and buffered conversational agent with human-like typing delays (<code>AnonGPT.py</code>).</li>
-          <li><strong>My Role:</strong> Product design, prompt chaining architecture, server/API setup &amp; maintenance, community releases, and user support.</li>
         </ul>
       </div>
       <div data-lang="ru">
@@ -205,7 +202,6 @@
           <li><strong>Бот и шлюз:</strong> маршрутизация между моделями с автоперебором (fallback) при сбоях, дневные лимиты и тарифы, SQLite, распознавание и генерация изображений, веб-поиск, генерация документов и голосовой ввод (STT).</li>
           <li><strong>Многоэтапные цепочки промптов (<code>Zetta - AI models.py</code>, ~1265 строк):</strong> 3–4-ступенчатый конвейер по чанкам баз знаний <code>.txt</code> для обхода ограничений контекстного окна 128k (генерация модуля → тестирование → проверка безопасности → отправка <code>.py</code> файла).</li>
           <li><strong>Автономные модули:</strong> автоответчик с раздельной памятью чатов и списками друзей (<code>Zetta - AI Assistant.py</code>) и диалоговый агент с буферизацией и естественными задержками ответа (<code>AnonGPT.py</code>).</li>
-          <li><strong>Моя роль:</strong> идея, проектирование цепочек промптов, поднятие и поддержка серверов/API, релизы в комьюнити, техподдержка.</li>
         </ul>
       </div>
     </section>
@@ -219,7 +215,6 @@
           <li><strong>Database &amp; Security:</strong> PostgreSQL schema with Row-Level Security (RLS), <code>bcrypt</code> password hashing, 256-bit CSPRNG session tokens, brute-force lockouts, and atomic <code>SELECT ... FOR UPDATE</code> record locking to eliminate race conditions.</li>
           <li><strong>Web UI &amp; Bot:</strong> Mobile-First web interface with timed record reservations, realtime sync, one-time reset codes, plus an <code>aiogram 3.x</code> Telegram bot for interactive candidate quizzes and admin management.</li>
           <li><strong>Desktop ETL Tools:</strong> Python GUI/CLI scripts for cleaning, deduplicating against blacklists, and batch-uploading CSV datasets.</li>
-          <li><strong>My Role:</strong> Requirements specification, workflow &amp; security design, end-to-end testing, cloud deployment, and maintenance.</li>
         </ul>
       </div>
       <div data-lang="ru">
@@ -228,7 +223,6 @@
           <li><strong>БД и безопасность:</strong> PostgreSQL (Supabase) с закрытым RLS/RPC, хэшированием паролей (<code>bcrypt</code>), 256-битными CSPRNG-токенами, защитой от брутфорса и атомарной блокировкой записей через <code>FOR UPDATE</code>.</li>
           <li><strong>Веб и бот:</strong> Mobile-First интерфейс с временной бронью записей, Realtime-обновлением, сменой пароля по одноразовому коду, а также бот на <code>aiogram 3.x</code> (квиз с рандомизацией и админ-панель).</li>
           <li><strong>Утилиты данных:</strong> Python GUI и CLI-скрипты для очистки, фильтрации дублей/стоп-слов и пакетной загрузки CSV в БД.</li>
-          <li><strong>Моя роль:</strong> постановка задачи, проектирование процессов и требований безопасности, сквозное тестирование, развёртывание и поддержка.</li>
         </ul>
       </div>
     </section>
@@ -240,14 +234,12 @@
         <p>Web studio for small and medium businesses in Kazakhstan delivering fast Mobile-First websites and online booking flows.</p>
         <ul>
           <li><strong>Featured Client Case (<a href="https://aztecs.kz" target="_blank" rel="noopener">aztecs.kz</a>):</strong> Production site for a 2-branch business with two dedicated sections and ongoing client-requested customizations beyond standard studio layouts.</li>
-          <li><strong>My Role:</strong> Client communication, requirements gathering, hosting &amp; domain setup, launch, and post-release support.</li>
         </ul>
       </div>
       <div data-lang="ru">
         <p>Веб-студия для малого и среднего бизнеса в Казахстане: разработка быстрых Mobile-First сайтов и сервисов онлайн-записи под ключ.</p>
         <ul>
           <li><strong>Коммерческий кейс (<a href="https://aztecs.kz" target="_blank" rel="noopener">aztecs.kz</a>):</strong> рабочий сайт компании с двумя филиалами и двумя разделами с индивидуальными доработками под задачи клиента.</li>
-          <li><strong>Моя роль:</strong> переговоры с клиентами, сбор требований, настройка хостинга и доменов <code>.KZ</code>, запуск и сопровождение.</li>
         </ul>
       </div>
     </section>
