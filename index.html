@@ -132,6 +132,7 @@
     [data-lang="ru"] { display: none; }
     body.ru [data-lang="en"] { display: none; }
     body.ru [data-lang="ru"] { display: block; }
+    body.ru a[data-lang="ru"], body.ru span[data-lang="ru"] { display: inline; }
     @media (max-width: 600px) {
       main { padding: 20px 16px; }
     }
@@ -207,7 +208,7 @@
     </section>
 
     <section class="project">
-      <h3>3. Scout CRM · <a href="https://scout-srm.s140301228.workers.dev/" target="_blank" rel="noopener">Live Demo</a></h3>
+      <h3>3. Scout CRM · <a href="https://scout-srm.s140301228.workers.dev/" target="_blank" rel="noopener" data-lang="en">Web App (Auth Required)</a><a href="https://scout-srm.s140301228.workers.dev/" target="_blank" rel="noopener" data-lang="ru">Рабочее приложение (вход по логину)</a></h3>
       <div class="meta">PostgreSQL (Supabase) · HTML/CSS/JS · Python (aiogram 3.x) · Cloud Hosting</div>
       <div data-lang="en">
         <p>Internal CRM web platform paired with an onboarding/admin Telegram bot and desktop CSV dataset utilities.</p>
